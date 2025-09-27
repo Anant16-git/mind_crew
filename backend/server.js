@@ -6,11 +6,9 @@ dotenv.config();
 
 const app = express();
 
-// Middleware
 app.use(cors());
 app.use(express.json());
 
-// IMPORTANT: Replace with your own MongoDB connection string
 const dbURI = process.env.MONGO;
 mongoose.connect(dbURI, { useNewUrlParser: true, useUnifiedTopology: true })
     .then(() => console.log('MongoDB connected successfully.'))
